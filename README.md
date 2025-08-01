@@ -16,17 +16,7 @@ This project implements an enhanced model for predicting drug-target interaction
 - tqdm
 - esm-fair
 
-## Installation
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd <repository-directory>
-   ```
 
-2. Install the required packages:
-   ```bash
-   pip install -r requirements.txt
-   ```
 
 ## Usage
 To run the model, use the following command:
