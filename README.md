@@ -43,6 +43,19 @@ python predict1.py --data_dir <path-to-data-directory> --epochs <number-of-epoch
 ```bash
 python predict1.py --data_dir bindingdb/random --use_cross_attention --epochs 100 --batch_size 64 --learning_rate 0.001
 ```
+## Dataset Splitting
+If you want to re-split the dataset, we also provide corresponding scripts. First, run `split1.py`, which will divide the dataset into different starting scenarios based on your needs. Then, run `split2.py` to further split the data into training, validation, and test sets.
+
+### Usage
+To run the splitting scripts, use the following commands:
+
+```bash
+python split1.py --data_dir <path-to-data-directory> --output_dir <output-directory>
+python split2.py --data_dir <path-to-output-directory-from-split1> --output_dir <final-output-directory>
+```
+
+- `--data_dir`: Directory containing the original dataset.
+- `--output_dir`: Directory to save the split datasets.
 
 ## Results
 The model will save the best validation and test models in the specified output directory, along with a summary of the results.

@@ -5,10 +5,10 @@ from collections import OrderedDict
 def split_train_csv(input_file):
     # 检查文件是否存在
     if not os.path.exists(input_file):
-        print(f"错误：文件 '{input_file}' 不存在！")
+        print(f"error: file '{input_file}' does not exist!")
         return
         
-    print(f"开始处理文件：{input_file}")
+    print(f"begin to process file: {input_file}")
     
     # 存储唯一的SMILES和蛋白质序列
     unique_smiles = OrderedDict()
@@ -23,14 +23,14 @@ def split_train_csv(input_file):
             
         # 检查分隔符
         delimiter = '\t' if '\t' in first_lines[0] else ','
-        print(f"检测到分隔符: '{delimiter}'")
+        print(f"detected delimiter: '{delimiter}'")
         
         # 重新打开文件进行完整处理
         with open(input_file, 'r', encoding='utf-8') as f:
             reader = csv.reader(f, delimiter=delimiter)
             # 跳过标题行
             header = next(reader)
-            print(f"标题行: {header}")
+            print(f"header: {header}")
             
             row_count = 0
             valid_count = 0
@@ -39,7 +39,7 @@ def split_train_csv(input_file):
                 row_count += 1
                 if len(row) < 3:
                     if row_count <= 5:  # 只打印前几行错误
-                        print(f"警告: 行 {row_count} 列数不足: {row}")
+                        print(f"warning: row {row_count} has less than 3 columns: {row}")
                     continue
                     
                 smi = row[0].strip()
@@ -49,7 +49,7 @@ def split_train_csv(input_file):
                 # 检查标签是否有效 - 修改为同时接受整数和浮点数格式
                 if label not in ('0', '1', '0.0', '1.0'):
                     if valid_count < 5:  # 只打印前几行错误
-                        print(f"警告: 行 {row_count} 标签无效: {label}")
+                        print(f"warning: row {row_count} has invalid label: {label}")
                     continue
                 
                 # 标准化标签为0或1
@@ -68,12 +68,12 @@ def split_train_csv(input_file):
                 
                 # 打印处理进度
                 if valid_count % 1000 == 0:
-                    print(f"已处理 {valid_count} 个有效行...")
+                    print(f"processed {valid_count} valid rows...")
         
-        print(f"共读取 {row_count} 行，其中有效行 {valid_count} 行")
+        print(f"total {row_count} rows, {valid_count} valid rows")
     
     except Exception as e:
-        print(f"处理文件时出错: {str(e)}")
+        print(f"error: {str(e)}")
         return
     
     # 输出目录检查
@@ -90,7 +90,7 @@ def split_train_csv(input_file):
             for idx, smi in enumerate(smiles_list):
                 writer.writerow([idx, smi])
     except Exception as e:
-        print(f"写入smiles.csv时出错: {str(e)}")
+        print(f"error: {str(e)}")
     
     # 写入sequence.csv
     proteins_list = list(unique_proteins.keys())
@@ -101,7 +101,7 @@ def split_train_csv(input_file):
             for idx, prot in enumerate(proteins_list):
                 writer.writerow([idx, prot])
     except Exception as e:
-        print(f"写入sequence.csv时出错: {str(e)}")
+        print(f"error: {str(e)}")
     
     # 创建映射字典
     smiles_map = {smi: idx for idx, smi in enumerate(smiles_list)}
@@ -117,16 +117,16 @@ def split_train_csv(input_file):
                 if smi in smiles_map and prot in protein_map:
                     writer.writerow([smiles_map[smi], protein_map[prot], label])
     except Exception as e:
-        print(f"写入samples.csv时出错: {str(e)}")
+        print(f"error: {str(e)}")
     
     # 打印统计信息
-    print(f"处理完成！共处理 {len(interactions)} 个相互作用对")
-    print(f"生成 {len(smiles_list)} 个唯一SMILES (smiles.csv)")
-    print(f"生成 {len(proteins_list)} 个唯一蛋白质序列 (sequence.csv)")
-    print(f"生成 {len(interactions)} 个交互关系 (samples.csv)")
+    print(f"processing completed! total {len(interactions)} interactions")
+    print(f"generated {len(smiles_list)} unique SMILES (smiles.csv)")
+    print(f"generated {len(proteins_list)} unique protein sequences (sequence.csv)")
+    print(f"generated {len(interactions)} interactions (samples.csv)")
 
 if __name__ == "__main__":
     # 修正路径 - 使用相对路径访问同级train目录下的文件
     input_csv = os.path.join(os.path.dirname(__file__), 'valid', 'val.csv')
-    print(f"输入文件路径: {input_csv}")
-    split_train_csv(input_csv) 
+    print(f"input file path: {input_csv}")
+    split_train_csv(input_csv)  
